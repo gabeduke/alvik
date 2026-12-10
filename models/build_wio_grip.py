@@ -56,6 +56,7 @@ PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
 BAY = (62.0, 50.0, 18.0)        # across, up, deep; fits a common 3 x AA side-by-side holder
 BAY_TOP = -5.0                  # top of the inside, in grip y
 BOX_WALL = 2.0
+NOTCH = (12.0, 8.0)             # gap in the bottom wall at the open edge, so a plug can sit outside
 
 
 def rounded(core, r, n=96):
@@ -114,10 +115,11 @@ def pocket_cuts(top=BODY_TOP + 10):
 
 
 def tongue_cuts():
-    """Two slots and a thinner back make a springy tongue at the top right (clear of the buttons)."""
+    """Two slots and a thinner back make a springy tongue at the top right (clear of the buttons).
+    It is thinned from the pocket side, so it still lies on the print bed."""
     x0, x1, root = TONGUE
     slots = [box(x - 1.2, x, root, BODY_TOP + 1, -1, BACK_T + 0.1) for x in (x0, x1 + 1.2)]
-    thin = box(x0 - 0.1, x1 + 0.1, root + 3, BODY_TOP + 1, -1, BACK_T - TONGUE_T)
+    thin = box(x0 - 0.1, x1 + 0.1, root + 3, BODY_TOP + 1, TONGUE_T, BACK_T + 0.1)
     return slots + [thin]
 
 
@@ -125,8 +127,8 @@ def tongue_adds():
     """A tab to push it back with a thumb, and the catch that stops the Wio sliding out."""
     x0, x1, _ = TONGUE
     top = WIO_H / 2 + CLEAR
-    tab = box(x0, x1, BODY_TOP - 1, BODY_TOP + 4, BACK_T - TONGUE_T, BACK_T)
-    catch = prism_x([(top, BACK_T - 0.1), (BODY_TOP + 3, BACK_T - 0.1), (top + 0.6, BACK_T + CATCH),
+    tab = box(x0, x1, BODY_TOP - 1, BODY_TOP + 4, 0, TONGUE_T)
+    catch = prism_x([(top, TONGUE_T - 0.1), (BODY_TOP + 3, TONGUE_T - 0.1), (top + 0.6, BACK_T + CATCH),
                      (top, BACK_T + CATCH)], x0 + 1, x1 - 1)
     return [tab, catch]
 
@@ -171,7 +173,8 @@ def battery_box():
     inside = box(-bx / 2, bx / 2, yb, yt, z0 + w, 1)
     holes = [cyl(x, y, 1.7, z0 - 1, 1) for x, y in SCREWS]
     heads = [cyl(x, y, 3.25, z0 - 1, -6.0) for x, y in SCREWS]       # 6 mm of block left for the screw
-    return cut(b, [inside] + holes + heads)
+    notch = box(-NOTCH[0] / 2, NOTCH[0] / 2, yb - w - 1, yb + 1, -NOTCH[1], 1)   # leads out the bottom
+    return cut(b, [inside, notch] + holes + heads)
 
 
 def stand_in_wio():

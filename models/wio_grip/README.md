@@ -10,7 +10,7 @@ the catch clicks, and how the battery lasts are still guesses. Print `fit_test.s
 
 | File | What it is for | Size | Prints |
 |---|---|---|---|
-| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a third of the plastic | 86 x 66 x 16.6 | back down |
+| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 16.6 | back down |
 | `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 16.6 | back down |
 | `battery_box.stl` | Screws onto the grip's back and holds the battery pack | 90 x 54 x 20 | floor down |
 
@@ -23,15 +23,19 @@ They are built by `../build_wio_grip.py`, not edited by hand:
 
 ## How it goes together
 
-1. **The Wio.** Slide it in from the top, screen facing you, until it clicks. Lips on the left,
-   right and bottom hold its face. A springy tongue in the back (top right, away from the three top
-   buttons) snaps up behind its top edge. To take it out, push the tab above the tongue backwards
-   with a thumb and slide the Wio up.
-2. **The plug.** The USB-C pigtail plugs into the Wio's bottom edge, in the open chamber under it.
-   Its wires go back through the slot at the bottom of the chamber into the battery box.
+1. **The wires first.** Push the pigtail's two wires from the front through the slot at the bottom
+   of the plug chamber, so they come out at the back.
+2. **The plug, then the Wio.** Plug the pigtail into the Wio's bottom edge, then slide the Wio in
+   from the top, screen facing you, with the plug going down into the chamber, until it clicks. Lips
+   on the left, right and bottom hold its face. A springy tongue in the back (top right, away from
+   the three top buttons) snaps up behind its top edge. To take it out, push the tab above the tongue
+   backwards with a thumb and slide the Wio up. The chamber is 24 mm deep: measure the plug's boot
+   when the cable comes. If it is longer, change `PLUG`.
 3. **The battery box.** Put the pack in, join the wires (below), and fix the box on with four
    M3 x 12 screws from behind. They cut their own thread in 2.6 mm holes in the grip. The batteries
-   are behind screws on purpose: this is a children's toy.
+   are behind screws on purpose: this is a children's toy. For a rechargeable pack, the notch in the
+   box's bottom wall lets the two plugs sit outside the box. Then the pack can be unplugged and
+   charged without taking the box off.
 
 ![The box pulled off the back](grip_exploded.jpg)
 
@@ -49,13 +53,15 @@ The Wio has one power input, its USB-C port, and it expects about 5 V. Seeed's s
   absolute maximum, and tests it up to 6 V. Being a linear regulator, it needs a little over 3.3 V in
   (typically 250 mV more at its full 600 mA) to keep the wireless chip running.
 
-So **keep the pack between about 3.6 V and 6 V**:
+Between the connector and those two there is only a resettable fuse (F1) and a 5 V surge clamp (D2,
+CESDP0402UC5VB): no diode, so the pack's voltage reaches them almost as it is. By the datasheets
+(none of this has been tried), **keep the pack between about 3.6 V and 5.5 V**:
 
 | Pack | Voltage | Verdict |
 |---|---|---|
-| 3 x AA or AAA alkaline | 4.8 V new → about 3.3 V flat | Good. The simplest choice. |
-| 4 x AA or AAA NiMH (rechargeable) | about 5.6 V just charged, 4.8 V most of the time | Good |
-| 3 x AA NiMH pack, 3.6 V (e.g. a toy car pack) | about 4.2 V charged, 3.6 V most of the time | Works, but Bluetooth may drop out as it runs down |
+| 3 x AA or AAA alkaline | 4.8 V new, 3.6 V when about four-fifths used | Good. The simplest choice. Below 3.6 V Bluetooth may drop out before the cells are flat. |
+| 4 x AA or AAA NiMH (rechargeable) | about 5.6 V just off the charger, 4.8 V most of the time | At the limit: over the surge clamp's 5 V for the first minutes. Probably fine, not checked. |
+| 3 x AA NiMH pack, 3.6 V (e.g. a toy car pack) | about 4.2 V charged, 3.6-3.7 V most of the time | Marginal all the way: right at what the Bluetooth regulator needs. Try it on the bench with the remote connected before printing round it. |
 | 4 x AA or AAA alkaline | about 6.4 V new | **No.** Over 6 V |
 | 2-cell Li-ion "7.4 V" (2 x 14500, 18650) | 8.4 V charged | **No**, not without a 5 V step-down module between pack and plug |
 
@@ -91,7 +97,7 @@ goes in the same place.
 - **Positions** of the side switch, the top buttons and the bottom ports are read off Seeed's
   drawings (pictures of `Wio-Terminal-Main-V3.0-White-72x57x10.4mm.dxf`), not measured. The openings
   are left generous for that reason.
-- **The catch**: 1.6 mm tongue, catch 1.0 mm high. Too stiff, or too weak to hold the Wio: change
+- **The catch**: a 1.6 mm tongue lying on the bed, the catch standing 1.0 mm above the pocket floor. Too stiff, or too weak to hold the Wio: change
   `TONGUE_T` or `CATCH`.
 - **The plug chamber** (20 mm wide, 24 mm down) is sized for a straight plug with a short boot. A
   longer boot needs a bigger `PLUG`.
