@@ -31,6 +31,7 @@ touches nothing but the catch.
 | `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 17.8 | back down |
 | `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 17.8 | back down |
 | `battery_box.stl` | Slides onto the grip's back on two V rails and holds by magnets; takes a closed 3 x AA holder, with a window for its switch | 86 x 90 x 23.4 | floor down |
+| `mount_test_grip.stl`, `mount_test_box.stl` | The bottom right corner of each: one groove, one rail, one magnet pair. Print these first to try the slide, the magnet pause and the hold | 18 x 36 x 5, 17 x 34 x 7.2 | as above |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
 
@@ -148,21 +149,27 @@ goes in the same place.
 - **How it holds.** Two V rails on the box (`RAIL_X`, `RAIL`) slide in V grooves in the grip's back
   (`GROOVE_H` deep, 0.3 mm play across); the grooves are 6 mm longer than the rails (`SLIDE`), and the
   bottom ends are the stop. Four pairs of 6 x 2 mm disc magnets (`MAGNETS`) pull the box in and keep
-  it from sliding up. In Blender the box clears the grip at its place and all along the 6 mm slide,
-  and a 68.9 x 48.5 x 17.9 block in the box touches nothing. How hard the magnets hold through
-  0.4 mm of plastic on each side is not known until it is printed: if too weak, make `MAG_SKIN`
-  smaller (0.2 is one layer).
+  it from sliding up. The rails only line the box up: a V cannot hook, and a channel that hooks
+  would need bridges in the grip's back, so pulling the box off or sliding it up is resisted by the
+  magnets alone. In Blender the box clears the grip at its place and all along the 6 mm slide, and
+  a 68.9 x 48.5 x 17.9 block in the box touches nothing. How hard the magnets hold is not known:
+  their faces end up about 1 mm apart (0.4 mm of plastic on each side and 0.2 of air), and the box
+  carries about 85 g of holder and cells. Try `mount_test_*` first: the four pairs hold four times
+  what one pair does. If too weak, make `MAG_SKIN` smaller (0.2 is one layer).
 - **Which end the holder's wires come out of**, and where across that end, was not measured.
 
 ## Printing
 
 - PLA or PETG, 0.2 mm layers, 3 walls, 20% infill. No supports: the lips are 1.6 mm ledges.
 - The grip is 128 mm wide: it fits a 180 mm bed.
-- **The magnets are sealed inside the print, so a child can never get one out** (swallowed magnets
-  can pull together through the gut). Both parts need a pause: in Bambu Studio's preview, find the
-  first layer that closes over the four round pockets, right-click the layer slider there and add a
-  pause. That is the layer ending at 2.8 mm on the grip and 22.0 mm on the box. At the pause, drop a
-  magnet in each pocket and resume; the next layers bridge over them.
+- **The magnets are sealed inside the print** and cannot be reached without breaking the part: loose
+  magnets are a danger to small children (two swallowed ones can pull together through the gut).
+  Each part needs a pause: in Bambu Studio's preview, find the first layer that closes over the
+  round pockets, right-click the layer slider there and add a pause. That is the layer ending at
+  2.8 mm on the grip and on `mount_test_grip`, 22.0 mm on the box and 5.8 mm on `mount_test_box`. At
+  the pause, drop a magnet in each pocket and resume; the next layers bridge over them. The grip's
+  magnets are held down by the steel print plate; put a small drop of superglue under each of the
+  box's, so the nozzle cannot pick one up.
 - **Which way round the magnets go:** stack all eight into one column, mark the top face of each
   with a pen, and put every one in dot up, in both parts. Then each pair pulls together.
 

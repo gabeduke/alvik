@@ -290,7 +290,30 @@ def stand_in_wio():
     return w, screen, stick, buttons, plug
 
 
-PARTS = {"wio_grip": wio_grip, "battery_box": battery_box, "fit_test": fit_test}
+# a corner of each, to try the rail, the magnet pause and how hard one pair holds before printing both
+TEST_AREA = (26.0, 44.0, -62.0, -26.0)          # x0, x1, y0, y1: the grip's bottom right, round MAGNETS[3]
+
+
+def _keep(ob, z0, z1):
+    x0, x1, y0, y1 = TEST_AREA
+    away = [box(-200, x0, -200, 200, z0 - 50, z1 + 50), box(x1, 200, -200, 200, z0 - 50, z1 + 50),
+            box(-200, 200, -200, y0, z0 - 50, z1 + 50), box(-200, 200, y1, 200, z0 - 50, z1 + 50),
+            box(-200, 200, -200, 200, z0 - 50, z0), box(-200, 200, -200, 200, z1, z1 + 50)]
+    return cut(ob, away)
+
+
+def mount_test_grip():
+    """The grip's back plate round one groove and one magnet, 5 mm thick."""
+    return _keep(wio_grip(), -1, 5.0)
+
+
+def mount_test_box():
+    """The box's rim round one rail and one magnet, 6 mm deep (its pocket closes 5.6 mm up)."""
+    return _keep(battery_box(), -6.0, 5)
+
+
+PARTS = {"wio_grip": wio_grip, "battery_box": battery_box, "fit_test": fit_test,
+         "mount_test_grip": mount_test_grip, "mount_test_box": mount_test_box}
 
 
 def pictures(made, out):
@@ -304,7 +327,8 @@ def pictures(made, out):
     scene.camera = cam
     cam.data.type, cam.data.ortho_scale = 'ORTHO', 190
     grip, boxx = made["wio_grip"][0], made["battery_box"][0]
-    made["fit_test"][0].hide_render = True
+    for n in ("fit_test", "mount_test_grip", "mount_test_box"):
+        made[n][0].hide_render = True
     grip.color, boxx.color = (0.95, 0.55, 0.1, 1), (0.2, 0.45, 0.85, 1)
     w, screen, stick, buttons, plug = stand_in_wio()
     w.color, screen.color, stick.color, plug.color = (0.15, 0.15, 0.17, 1), (0.1, 0.3, 0.6, 1), \
