@@ -106,6 +106,12 @@ before changing `hookUp()`:
 Flashing over USB can stop working while the Wio is frozen: slide the power switch down twice quickly
 for the bootloader, then upload.
 
+## A grip and batteries
+
+`models/wio_grip/` has a printable gamepad-shaped holder with a battery box, and which battery
+packs are safe for the Wio (3 alkaline cells yes, 4 alkaline no). See its
+[README](../../models/wio_grip/README.md). Not printed yet.
+
 ## Files
 
 - `wio_remote.ino`: the sketch (Bluetooth, buttons, screen).
