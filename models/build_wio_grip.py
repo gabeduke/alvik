@@ -36,6 +36,7 @@ SIDE_CUT = (8.0, 53.0)          # left edge: power switch (14-23 mm down) and mi
 KNOB = (4.3, 9.3, 0.6)          # the power switch's knob: from the back (z), and how far it stands out
 INSERTS = (30.0, 0.0)           # two threaded inserts in the back (the model: 3 mm bore in a 4 mm step,
                                 # ~1.1 deep) at x = +-30, y = 0. Thread size not known yet
+FOOT_W = 2.9                    # half width of the feet grooves: Ø5 feet + 0.4 each side
 SCREW_D = 3.4                   # through holes for them: an M3 (or smaller) screw from the back
 PORTS_X = 27.0                  # bottom edge: Grove (x +-11.7..23.8), USB-C (+-4.9), Grove
 
@@ -129,7 +130,7 @@ def pocket_cuts(top=BODY_TOP + 10):
     side = box(-BODY_X - 1, -PX + LIP + 1, ys[1], ys[0], BACK_T, T + 1)   # lip and all
     ports = box(-PORTS_X, PORTS_X, GROVE_BOT, PY0 + 2, BACK_T, T + 1)
     plug = box(-PLUG[0], PLUG[0], PLUG[1], PY0 + 2, BACK_T, T + 1)
-    feet = [box(sx * FEET[0] / 2 - 3.4, sx * FEET[0] / 2 + 3.4, -FEET[1] / 2 - 3.6, top,
+    feet = [box(sx * FEET[0] / 2 - FOOT_W, sx * FEET[0] / 2 + FOOT_W, -FEET[1] / 2 - 3.6, top,
                 BACK_T - GROOVE_D, BACK_T + 0.1) for sx in (-1, 1)]
     header = box(-HEADER[0], HEADER[0], WIO_H / 2 - HEADER[1], top, BACK_T - GROOVE_D, BACK_T + 0.1)
     # no lips above the Wio's top edge: there they would only overhang the rounded-off corners
@@ -182,7 +183,7 @@ def fit_test():
     g = add(g, tongue_adds())
     away = [box(-200, 200, -200, PY0 - 3.0, -1, T + 1),             # everything below the pocket
             box(-200, -BODY_X, -200, 200, -1, T + 1), box(BODY_X, 200, -200, 200, -1, T + 1)]
-    window = box(-FEET[0] / 2 + 3.4 + 1.2, TONGUE[0] - 3, PY0 + 8, WIO_H / 2 - 8, -1, BACK_T + 1)
+    window = box(-FEET[0] / 2 + FOOT_W + 1.2, TONGUE[0] - 3, PY0 + 8, WIO_H / 2 - 8, -1, BACK_T + 1)
     return cut(g, away + [window])
 
 
