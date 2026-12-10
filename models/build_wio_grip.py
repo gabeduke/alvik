@@ -49,7 +49,9 @@ LIP = 1.6                       # how far the lips reach over the Wio's face (th
 LIP_T = 0.8                     # flat top of the lips, above their 45-degree underside
 PX = WIO_W / 2 + CLEAR          # pocket half width
 PY0 = -WIO_H / 2 - CLEAR        # pocket bottom (the Wio's middle is at y = 0 when seated)
-PZ1 = BACK_T + WIO_T + 0.4      # where the lips start to lean in
+FACE_GAP = 0.0                  # play between the Wio's face and the lips: 0.4 on fit test 2 left
+                                # about 1 mm of play, so the real Wio sits ~0.6 thinner than the model
+PZ1 = BACK_T + WIO_T + FACE_GAP # where the lips start to lean in
 T = PZ1 + LIP + LIP_T                 # whole grip thickness
 BODY_X, BODY_TOP, BODY_BOT, BODY_R = 43.0, 30.0, -60.0, 4.0   # small R keeps the top posts thick
 HANDLE = ((40.0, -38.0), (50.0, -66.0), 14.0)   # each handle: a rounded bar between two points
@@ -195,7 +197,8 @@ def battery_box():
     blocks = [box(x / abs(x) * (bx / 2), x + x / abs(x) * 4.5, y - 5, y + 5, z0, 0) for x, y in SCREWS]
     b = add(shell, blocks)
     inside = box(-bx / 2, bx / 2, yb, yt, z0 + w, 1)
-    holes = [cyl(x, y, 1.7, z0 - 1, 1) for x, y in SCREWS]
+    holes = [cyl(x, y, 1.7, -6.0 + 0.2, 1) for x, y in SCREWS]   # one 0.2 mm layer left over each
+                                    # counterbore, so it prints flat: the screw pokes through it
     heads = [cyl(x, y, 3.25, z0 - 1, -6.0) for x, y in SCREWS]       # 6 mm of block left for the screw
     notch = box(-NOTCH[0] / 2, NOTCH[0] / 2, yb - w - 1, yb + 1, -NOTCH[1], 1)   # leads out the bottom
     sx, sy, ss = SWITCH

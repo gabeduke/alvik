@@ -8,8 +8,12 @@ on the back so the remote needs no USB cable. Units are millimetres.
 **One fit test printed so far** (first version, 2026-12-10). It showed four things, now changed: the
 40-pin socket on the Wio's back stands out as far as the feet and rubbed the back plate; the pocket's
 round corners were rounder than the Wio's and stopped it short; the power switch reaches lower than
-the side opening did; the flat lips strung where they overhang at the top corners. The grip and box
-are not printed yet. Print the new `fit_test.stl` first.
+the side opening did; the flat lips strung where they overhang at the top corners.
+
+**Fit test 2** (sizes from the STEP model, below; 2026-12-10): the Wio slid all the way in, the
+socket, feet, switch and corners cleared, and the catch held. About 1 mm of play between the Wio's
+face and the lips, so the lips came 0.4 mm closer (`FACE_GAP`). The grip and box are not printed
+yet.
 
 **Where the Wio's numbers come from.** First from Seeed's drawings, then (after that fit test) from
 a community STEP model of the Wio Terminal (made in 2020, not by Seeed, not kept in this repo). Its
@@ -22,8 +26,8 @@ touches nothing but the catch (and specks of its back 0.15 mm proud, inside the 
 
 | File | What it is for | Size | Prints |
 |---|---|---|---|
-| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 18.2 | back down |
-| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 18.2 | back down |
+| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 17.8 | back down |
+| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 17.8 | back down |
 | `battery_box.stl` | Screws onto the grip's back and holds a closed 3 x AA holder, with a window for its switch | 90 x 80 x 21.5 | floor down |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
@@ -111,7 +115,7 @@ goes in the same place.
 
 ## What is unproven
 
-- **Thickness.** The grip allows 12.4 mm (`WIO_T` + 0.4) from the back plate to where the lips lean
+- **Thickness.** The grip allows 12.0 mm (`WIO_T` + `FACE_GAP`) from the back plate to where the lips lean
   in at 45 degrees. The four feet and the 40-pin socket run in 1.8 mm channels (`GROOVE_D`; deeper than the model needs,
   because a photo of the real Wio shows the feet standing out more than the model's 0.5 mm); the
   socket's is 56 mm wide (it meets the feet grooves, no fin between) and reaches 18.5 mm down from the top edge (`HEADER`). The power switch's
@@ -145,7 +149,8 @@ goes in the same place.
 
 - PLA or PETG, 0.2 mm layers, 3 walls, 20% infill. No supports: the lips are 1.6 mm ledges.
 - The grip is 128 mm wide: it fits a 180 mm bed.
-- The screw holes in the box are counterbored from the floor side, so the heads sit flush.
+- The screw holes in the box are counterbored from the floor side, so the heads sit flush. Each
+  counterbore is capped by one 0.2 mm layer so it prints as a flat bridge: push the screw through it.
 
 ![The back, with the box on](grip_back.jpg)
 
