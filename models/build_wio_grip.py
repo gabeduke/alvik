@@ -34,6 +34,9 @@ BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.9 .. 4
 SIDE_CUT = (8.0, 53.0)          # left edge: power switch (14-23 mm down) and microSD (about 31-45),
                                 # mm down from the top edge
 KNOB = (4.3, 9.3, 0.6)          # the power switch's knob: from the back (z), and how far it stands out
+INSERTS = (30.0, 0.0)           # two threaded inserts in the back (the model: 3 mm bore in a 4 mm step,
+                                # ~1.1 deep) at x = +-30, y = 0. Thread size not known yet
+SCREW_D = 3.4                   # through holes for them: an M3 (or smaller) screw from the back
 PORTS_X = 27.0                  # bottom edge: Grove (x +-11.7..23.8), USB-C (+-4.9), Grove
 
 # ---------- the grip ----------
@@ -130,7 +133,8 @@ def pocket_cuts(top=BODY_TOP + 10):
     # no lips above the Wio's top edge: there they would only overhang the rounded-off corners
     above = box(-PX, PX, WIO_H / 2 + CLEAR, top, PZ1 - 0.01, T + 1)
     knob = box(-PX - KNOB[2] - 0.6, -PX + LIP + 1, ys[0] - 1, top, BACK_T + KNOB[0] - 0.5, T + 1)   # open to the top: no roof to bridge
-    return [pocket, window, side, ports, plug, header, above, knob] + feet
+    mounts = [cyl(sx * INSERTS[0], INSERTS[1], SCREW_D / 2, -1, BACK_T + 1, 32) for sx in (-1, 1)]
+    return [pocket, window, side, ports, plug, header, above, knob] + feet + mounts
 
 
 def tongue_cuts():
@@ -176,7 +180,7 @@ def fit_test():
     g = add(g, tongue_adds())
     away = [box(-200, 200, -200, PY0 - 3.0, -1, T + 1),             # everything below the pocket
             box(-200, -BODY_X, -200, 200, -1, T + 1), box(BODY_X, 200, -200, 200, -1, T + 1)]
-    window = box(-PX + 8, TONGUE[0] - 3, PY0 + 8, WIO_H / 2 - 8, -1, BACK_T + 1)
+    window = box(-FEET[0] / 2 + 3.4 + 1.2, TONGUE[0] - 3, PY0 + 8, WIO_H / 2 - 8, -1, BACK_T + 1)
     return cut(g, away + [window])
 
 

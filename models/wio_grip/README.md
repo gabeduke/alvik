@@ -125,6 +125,11 @@ goes in the same place.
   about 1.6 mm. Too stiff, or too weak to hold the Wio: change
   `TONGUE` (its root) or `CATCH`. The Wio also has brass threaded inserts in its back; two screws
   through the back plate would hold it without a catch, once their size and places are measured.
+- **Screw holes for the Wio's own inserts.** The Wio has two threaded inserts in its back; the model
+  puts them at x = ±30 mm on the side-to-side centre line (60 mm apart, in line with the feet). The
+  back plate has 3.4 mm through holes there (`INSERTS`, `SCREW_D`), for a screw from behind,
+  through the 1.6 mm floor of the feet groove. The thread size is not known yet: a placeholder for
+  holding the Wio by screws instead of the catch, and for other mounts made from this pocket.
 - **The plug chamber** (20 mm wide, 24 mm down) is sized for a straight plug with a short boot. A
   longer boot needs a bigger `PLUG`.
 - **The battery box** is made from the holder's size (`HOLDER`, measured with calipers), plus a
