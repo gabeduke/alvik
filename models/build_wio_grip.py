@@ -21,24 +21,26 @@ from build_grove_holders import obj_from, box, cyl, add, cut, check
 
 OUT = os.path.join(HERE, "wio_grip")
 
-# ---------- the Wio Terminal (Seeed's drawings Wio-Terminal-Main(-Back)-V3.0, see the README) ----------
+# ---------- the Wio Terminal ----------
+# From a community STEP model of it (2020, checked against Seeed's drawings and the first fit test;
+# see the README). Wio axes as below; the Wio's middle at x = y = 0, its back at z = BACK_T.
 WIO_W, WIO_H = 72.0, 57.0       # outline
-WIO_R = 6.5                     # corner radius on the front drawing
-WIO_T = 12.0                    # thickness from the product page; the drawings say 10.4 front shell +
-                                # a back shell: unproven, which is what fit_test is for
-FEET = (61.0, 46.0)             # four round bosses on the back, Ø5, said to stand 1.7 proud
-BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.93 .. 42.1 mm
-SIDE_CUT = (8.0, 53.0)          # left edge: power switch and microSD, mm down from the top edge
-                                # (fit test: the switch reaches further down than the drawing showed)
-HEADER = (28.5, 24.0)           # the 40-pin socket on the back stands out as far as the feet:
-                                # channel half width, and how far down from the top edge it reaches
-PORTS_X = 27.0                  # bottom edge: Grove, USB-C, Grove, all within +-27 of the middle
+WIO_R = 2.5                     # corner radius (the model; Seeed's "6.50" on the drawing is not it)
+WIO_T = 12.0                    # front face to back face
+FEET = (61.0, 46.0)             # four round feet on the back, Ø5, 0.5 proud (the model) at x, y = +-30.5, +-23
+HEADER = (27.0, 18.5)           # the 40-pin socket: x +-25.6, 11-16 mm below the top edge, 0.6 proud.
+                                # Its channel: half width, and how far down from the top edge it reaches
+BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.9 .. 40.7 mm
+SIDE_CUT = (8.0, 53.0)          # left edge: power switch (14-23 mm down) and microSD (about 31-45),
+                                # mm down from the top edge
+KNOB = (4.3, 9.3, 0.6)          # the power switch's knob: from the back (z), and how far it stands out
+PORTS_X = 27.0                  # bottom edge: Grove (x +-11.7..23.8), USB-C (+-4.9), Grove
 
 # ---------- the grip ----------
 CLEAR = 0.3                     # gap round the Wio on each side
-BACK_T = 3.6                    # back plate
-GROOVE_D = 2.2                  # channels for the feet and the 40-pin socket (both stand ~1.7 proud)
-POCKET_R = 3.0                  # pocket corners: tighter than the Wio's, so a corner never stops it
+BACK_T = 3.0                    # back plate
+GROOVE_D = 1.2                  # channels for the feet and the 40-pin socket (0.5 and 0.6 proud)
+POCKET_R = WIO_R + CLEAR        # pocket corners follow the Wio's
 LIP = 1.6                       # how far the lips reach over the Wio's face (the screen starts 2.9 in)
 LIP_T = 0.8                     # flat top of the lips, above their 45-degree underside
 PX = WIO_W / 2 + CLEAR          # pocket half width
@@ -52,8 +54,8 @@ PLUG = (10.0, -53.0)            # chamber for the USB-C plug: half width, bottom
 GROVE_BOT = -40.0               # the Grove chamber either side goes down to here
 WIRE = (4.0, -53.0, -44.0)      # slot through the back for the battery wires: half width, y0, y1
 TONGUE = (10.0, 24.0, -2.0)     # springy catch behind the top edge: x0, x1, root y (long: the
-                                # 40-pin socket rides over the catch on the way in, ~2.7 mm)
-TONGUE_T = BACK_T - GROOVE_D     # 1.4: the socket channel runs over it
+                                # 40-pin socket rides over the catch on the way in, ~1.6 mm)
+TONGUE_T = BACK_T - GROOVE_D     # 1.8: the socket channel runs over it
 CATCH = 1.0                     # how high the catch stands above the back plate
 SCREWS = [(sx * 40.5, y) for sx in (-1, 1) for y in (-31.0, -51.0)]
 PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
@@ -126,7 +128,8 @@ def pocket_cuts(top=BODY_TOP + 10):
     header = box(-HEADER[0], HEADER[0], WIO_H / 2 - HEADER[1], top, BACK_T - GROOVE_D, BACK_T + 0.1)
     # no lips above the Wio's top edge: there they would only overhang the rounded-off corners
     above = box(-PX, PX, WIO_H / 2 + CLEAR, top, PZ1 - 0.01, T + 1)
-    return [pocket, window, side, ports, plug, header, above] + feet
+    knob = box(-PX - KNOB[2] - 0.6, -PX + 0.1, ys[1], top, BACK_T + KNOB[0] - 0.5, BACK_T + KNOB[1] + 0.5)
+    return [pocket, window, side, ports, plug, header, above, knob] + feet
 
 
 def tongue_cuts():
