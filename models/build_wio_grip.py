@@ -28,26 +28,32 @@ WIO_T = 12.0                    # thickness from the product page; the drawings 
                                 # a back shell: unproven, which is what fit_test is for
 FEET = (61.0, 46.0)             # four round bosses on the back, Ø5, said to stand 1.7 proud
 BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.93 .. 42.1 mm
-SIDE_CUT = (10.0, 47.0)         # left edge: power switch and microSD, mm down from the top edge
+SIDE_CUT = (8.0, 53.0)          # left edge: power switch and microSD, mm down from the top edge
+                                # (fit test: the switch reaches further down than the drawing showed)
+HEADER = (28.5, 24.0)           # the 40-pin socket on the back stands out as far as the feet:
+                                # channel half width, and how far down from the top edge it reaches
 PORTS_X = 27.0                  # bottom edge: Grove, USB-C, Grove, all within +-27 of the middle
 
 # ---------- the grip ----------
 CLEAR = 0.3                     # gap round the Wio on each side
-BACK_T = 3.0                    # back plate
+BACK_T = 3.6                    # back plate
+GROOVE_D = 2.2                  # channels for the feet and the 40-pin socket (both stand ~1.7 proud)
+POCKET_R = 3.0                  # pocket corners: tighter than the Wio's, so a corner never stops it
 LIP = 1.6                       # how far the lips reach over the Wio's face (the screen starts 2.9 in)
-LIP_T = 1.2
+LIP_T = 0.8                     # flat top of the lips, above their 45-degree underside
 PX = WIO_W / 2 + CLEAR          # pocket half width
 PY0 = -WIO_H / 2 - CLEAR        # pocket bottom (the Wio's middle is at y = 0 when seated)
-PZ1 = BACK_T + WIO_T + 0.4      # underside of the lips
-T = PZ1 + LIP_T                 # whole grip thickness
+PZ1 = BACK_T + WIO_T + 0.4      # where the lips start to lean in
+T = PZ1 + LIP + LIP_T                 # whole grip thickness
 BODY_X, BODY_TOP, BODY_BOT, BODY_R = 43.0, 30.0, -60.0, 8.0
 HANDLE = ((40.0, -38.0), (50.0, -66.0), 14.0)   # each handle: a rounded bar between two points
 CHAMFER = 1.5
 PLUG = (10.0, -53.0)            # chamber for the USB-C plug: half width, bottom
 GROVE_BOT = -40.0               # the Grove chamber either side goes down to here
 WIRE = (4.0, -53.0, -44.0)      # slot through the back for the battery wires: half width, y0, y1
-TONGUE = (10.0, 24.0, 10.0)     # springy catch behind the top edge: x0, x1, root y
-TONGUE_T = 1.6
+TONGUE = (10.0, 24.0, -2.0)     # springy catch behind the top edge: x0, x1, root y (long: the
+                                # 40-pin socket rides over the catch on the way in, ~2.7 mm)
+TONGUE_T = BACK_T - GROOVE_D     # 1.4: the socket channel runs over it
 CATCH = 1.0                     # how high the catch stands above the back plate
 SCREWS = [(sx * 40.5, y) for sx in (-1, 1) for y in (-31.0, -51.0)]
 PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
@@ -76,9 +82,10 @@ def rounded(core, r, n=96):
     return pts
 
 
-def slab(core, r, z0, z1, c=CHAMFER, n=96):
-    """A rounded convex plate from z0 to z1 with its front and back edges chamfered by c."""
-    rings = [(z0, r - c), (z0 + c, r), (z1 - c, r), (z1, r - c)] if c else [(z0, r), (z1, r)]
+def slab(core, r, z0, z1, c=CHAMFER, n=96, rings=None):
+    """A rounded convex plate from z0 to z1 with its front and back edges chamfered by c.
+    rings: instead, a list of (z, radius) going up."""
+    rings = rings or ([(z0, r - c), (z0 + c, r), (z1 - c, r), (z1, r - c)] if c else [(z0, r), (z1, r)])
     bm = bmesh.new()
     loops = [[bm.verts.new((x, y, z)) for x, y in rounded(core, rr, n)] for z, rr in rings]
     bm.faces.new(loops[0])
@@ -105,19 +112,19 @@ def prism_x(pts, x0, x1):
 
 def pocket_cuts(top=BODY_TOP + 10):
     """Everything taken out of the grip round the Wio."""
-    r = WIO_R + CLEAR
-    pocket = slab([(-PX + r, PY0 + r), (PX - r, PY0 + r), (PX - r, top), (-PX + r, top)], r,
-                  BACK_T, PZ1, c=0)
-    w = r - LIP
-    window = slab([(-PX + r, PY0 + r), (PX - r, PY0 + r), (PX - r, top), (-PX + r, top)], w,
-                  PZ1 - 0.1, T + 1, c=0)
+    r = POCKET_R
+    core = [(-PX + r, PY0 + r), (PX - r, PY0 + r), (PX - r, top), (-PX + r, top)]
+    pocket = slab(core, r, BACK_T, PZ1, c=0)
+    # the lips lean in at 45 degrees: they print without support and meet the Wio's rounded edge
+    window = slab(core, r, 0, 0, rings=[(PZ1 - 0.01, r), (PZ1 + LIP, r - LIP), (T + 1, r - LIP)])
     ys = [WIO_H / 2 - s for s in SIDE_CUT]
     side = box(-BODY_X - 1, -PX + 1, ys[1], ys[0], BACK_T, T + 1)
     ports = box(-PORTS_X, PORTS_X, GROVE_BOT, PY0 + 2, BACK_T, T + 1)
     plug = box(-PLUG[0], PLUG[0], PLUG[1], PY0 + 2, BACK_T, T + 1)
-    feet = [box(sx * FEET[0] / 2 - 3.2, sx * FEET[0] / 2 + 3.2, -FEET[1] / 2 - 3.5, top,
-                BACK_T - 2.0, BACK_T + 0.1) for sx in (-1, 1)]
-    return [pocket, window, side, ports, plug] + feet
+    feet = [box(sx * FEET[0] / 2 - 3.4, sx * FEET[0] / 2 + 3.4, -FEET[1] / 2 - 3.6, top,
+                BACK_T - GROOVE_D, BACK_T + 0.1) for sx in (-1, 1)]
+    header = box(-HEADER[0], HEADER[0], WIO_H / 2 - HEADER[1], top, BACK_T - GROOVE_D, BACK_T + 0.1)
+    return [pocket, window, side, ports, plug, header] + feet
 
 
 def tongue_cuts():
@@ -134,7 +141,7 @@ def tongue_adds():
     x0, x1, _ = TONGUE
     top = WIO_H / 2 + CLEAR
     tab = box(x0, x1, BODY_TOP - 1, BODY_TOP + 4, 0, TONGUE_T)
-    catch = prism_x([(top, TONGUE_T - 0.1), (BODY_TOP + 3, TONGUE_T - 0.1), (top + 0.6, BACK_T + CATCH),
+    catch = prism_x([(top, TONGUE_T - 0.1), (BODY_TOP + 4, TONGUE_T - 0.1), (top + 0.6, BACK_T + CATCH),
                      (top, BACK_T + CATCH)], x0 + 1, x1 - 1)
     return [tab, catch]
 
@@ -183,8 +190,8 @@ def battery_box():
     notch = box(-NOTCH[0] / 2, NOTCH[0] / 2, yb - w - 1, yb + 1, -NOTCH[1], 1)   # leads out the bottom
     sx, sy, ss = SWITCH
     window = box(sx - ss / 2, sx + ss / 2, sy - ss / 2, sy + ss / 2, z0 - 1, z0 + w + 0.1)
-    x0, x1, _ = TONGUE                  # the rim steps down 1 mm where the tongue bends back over it
-    relief = box(x0 - 1, x1 + 1, yt - 0.1, yt + w + 1, -1.0, 1)
+    x0, x1, _ = TONGUE                  # the rim steps down where the tongue bends back over it
+    relief = box(x0 - 1, x1 + 1, yt - 0.1, yt + w + 1, -1.6, 1)
     return cut(b, [inside, notch, window, relief] + holes + heads)
 
 

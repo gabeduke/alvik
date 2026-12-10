@@ -5,13 +5,16 @@ on the back so the remote needs no USB cable. Units are millimetres.
 
 ![The grip with a stand-in Wio in it](grip_front.jpg)
 
-**Not printed yet.** The shapes are closed solids, checked in Blender. Whether the Wio fits, whether
-the catch clicks, and how the battery lasts are still guesses. Print `fit_test.stl` first.
+**One fit test printed so far** (first version, 2026-12-10). It showed four things, now changed: the
+40-pin socket on the Wio's back stands out as far as the feet and rubbed the back plate; the pocket's
+round corners were rounder than the Wio's and stopped it short; the power switch reaches lower than
+the side opening did; the flat lips strung where they overhang at the top corners. The grip and box
+are not printed yet. Print the new `fit_test.stl` first.
 
 | File | What it is for | Size | Prints |
 |---|---|---|---|
-| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 16.6 | back down |
-| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 16.6 | back down |
+| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 18.4 | back down |
+| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 18.4 | back down |
 | `battery_box.stl` | Screws onto the grip's back and holds a closed 3 x AA holder, with a window for its switch | 90 x 80 x 21.5 | floor down |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
@@ -41,7 +44,7 @@ They are built by `../build_wio_grip.py`, not edited by hand:
 
 ![The box pulled off the back](grip_exploded.jpg)
 
-Left open on purpose: the top edge (three buttons), the left side between 10 and 47 mm from the top
+Left open on purpose: the top edge (three buttons), the left side between 8 and 53 mm from the top
 (power switch and microSD), and the middle 54 mm of the bottom edge (both Grove ports and USB-C).
 
 ## Power: what can go in the box
@@ -99,15 +102,20 @@ goes in the same place.
 
 ## What is unproven
 
-- **Thickness.** The product page says 12 mm. Seeed's drawings say 10.4 mm for the front shell and
-  7.1 mm for the back one, overlapping, and show four round bosses on the back (Ø5, 1.7 mm). The grip
-  allows 12.4 mm (`WIO_T` + 0.4) and has grooves for the bosses. Too loose or too tight in the fit
-  test: change `WIO_T` or `CLEAR` in the script.
+- **Thickness.** The grip allows 12.4 mm (`WIO_T` + 0.4) from the back plate to where the lips lean
+  in at 45 degrees. The four feet and the 40-pin socket on the back (both about 1.7 mm proud) run in
+  2.2 mm channels (`GROOVE_D`). The socket channel is 57 mm wide and reaches 24 mm down from the top
+  edge (`HEADER`), wider than the socket on purpose: where exactly it sits was not measured.
+- **Corners.** The pocket's corners are 3 mm round (`POCKET_R`), tighter than the Wio's, so the Wio
+  goes all the way down. The Wio's own corner radius was not measured.
 - **Positions** of the side switch, the top buttons and the bottom ports are read off Seeed's
   drawings (pictures of `Wio-Terminal-Main-V3.0-White-72x57x10.4mm.dxf`), not measured. The openings
   are left generous for that reason.
-- **The catch**: a 1.6 mm tongue lying on the bed, the catch standing 1.0 mm above the pocket floor. Too stiff, or too weak to hold the Wio: change
-  `TONGUE_T` or `CATCH`.
+- **The catch**: a 1.4 mm tongue, 32 mm long, lying on the bed; the catch stands 1.0 mm above the
+  pocket floor. On the way in the 40-pin socket rides over the catch too, so the tongue bends back
+  about 2.7 mm: it is long so that doesn't break it. Too stiff, or too weak to hold the Wio: change
+  `TONGUE` (its root) or `CATCH`. The Wio also has brass threaded inserts in its back; two screws
+  through the back plate would hold it without a catch, once their size and places are measured.
 - **The plug chamber** (20 mm wide, 24 mm down) is sized for a straight plug with a short boot. A
   longer boot needs a bigger `PLUG`.
 - **The battery box** is made from the holder's size (`HOLDER`, measured with calipers), plus a
