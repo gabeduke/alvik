@@ -12,7 +12,7 @@ the catch clicks, and how the battery lasts are still guesses. Print `fit_test.s
 |---|---|---|---|
 | `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 16.6 | back down |
 | `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 16.6 | back down |
-| `battery_box.stl` | Screws onto the grip's back and holds the battery pack | 90 x 54 x 20 | floor down |
+| `battery_box.stl` | Screws onto the grip's back and holds a closed 3 x AA holder, with a window for its switch | 90 x 80 x 21.5 | floor down |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
 
@@ -31,11 +31,13 @@ They are built by `../build_wio_grip.py`, not edited by hand:
    the three top buttons) snaps up behind its top edge. To take it out, push the tab above the tongue
    backwards with a thumb and slide the Wio up. The chamber is 24 mm deep: measure the plug's boot
    when the cable comes. If it is longer, change `PLUG`.
-3. **The battery box.** Put the pack in, join the wires (below), and fix the box on with four
-   M3 x 12 screws from behind. They cut their own thread in 2.6 mm holes in the grip. The batteries
-   are behind screws on purpose: this is a children's toy. For a rechargeable pack, the notch in the
-   box's bottom wall lets the two plugs sit outside the box. Then the pack can be unplugged and
-   charged without taking the box off.
+3. **The battery box.** It is made for a closed 3 x AA holder with a screw lid and a switch on its
+   back (measured: 68.9 x 48.5 x 17.9 mm). Lay the pigtail's wires in the channel on the grip's back,
+   from the slot across to the left (seen from the front). Put the holder in the box with its lid
+   towards the grip and its wires at the bottom; its switch shows through the window in the box
+   floor. The joint between the two leads goes in the lane beside the holder. Fix the box on with
+   four M3 x 12 screws from behind. They cut their own thread in 2.6 mm holes in the grip. The
+   batteries are behind two sets of screws on purpose: this is a children's toy.
 
 ![The box pulled off the back](grip_exploded.jpg)
 
@@ -76,14 +78,21 @@ wires are enough.
 
 1. **Find + and −.** Before connecting anything to the Wio, touch a multimeter to the two wires and
    the plug's outer shell. The wire that beeps to the shell is −. Red is usually +, but check.
-2. **Join like to like**: + to the pack's red, − to its black. Solder and heat-shrink each joint
-   separately, or use a matching plug so the pack can come out: a pack with a black 2-pin "SM"
-   plug needs an SM 2-pin socket lead; a small white 2-pin plug is usually JST-PH or XH (measure the
-   pin spacing: 2.0 mm PH, 2.5 mm XH).
+2. **Join like to like**: + to the pack's red, − to its black. Either solder and heat-shrink each
+   joint, or keep the holder's plug so it can come out:
+   - The holder's white 2-pin socket takes a plain 2.54 mm pin header (two pins snapped off a strip;
+     measured 2.55 mm). Solder the pigtail's wires to the header's short ends, a small piece of
+     heat-shrink over each pin.
+   - **A bare header has no key and fits both ways round.** Plugged in backwards, the Wio gets −4.5 V.
+     So once it is plugged in and checked (step 3), put one bigger piece of heat-shrink over the
+     header *and* the white socket together. That holds them in the right way round and stops them
+     pulling apart. Mark the red side of the header with a pen as well.
+   - Other packs: a black 2-pin "SM" plug needs an SM 2-pin socket lead.
 3. **Check before plugging in.** With the pack connected, the meter should read the pack's voltage
    on the pigtail, + on the + wire. Only then plug it into the Wio.
-4. **A switch.** The Wio's own slide switch turns it off, but a pack left plugged in may still drain
-   slowly. A holder with its own on/off switch is better.
+4. **The switch.** Use the holder's own switch, through the window in the box floor (a fingertip
+   or a pen tip). The Wio's slide switch turns the Wio off, but whether it stops all drain from the
+   pack is not known.
 
 **To flash the Wio, unplug the battery**: the USB-C port is the only one, and the computer's cable
 goes in the same place.
@@ -101,8 +110,14 @@ goes in the same place.
   `TONGUE_T` or `CATCH`.
 - **The plug chamber** (20 mm wide, 24 mm down) is sized for a straight plug with a short boot. A
   longer boot needs a bigger `PLUG`.
-- **The battery box** is 62 x 50 x 18 inside (`BAY`), for a common 3 x AA side-by-side holder.
-  Measure your pack, add 1-2 mm, and build again.
+- **The battery box** is made from the holder's size (`HOLDER`, measured with calipers), plus a
+  12 mm lane for the joint (`LANE`) and 7 mm below it for the wires. Where the switch sits on the
+  holder's back (`SWITCH`: about 6 mm from the wire end, 10 mm in from one long edge) is read off a
+  photo, so the window is 18 mm square. If it misses, change `SWITCH`. The box reaches 4 mm below the
+  grip's middle and 13 mm up the back. Its rim steps down 1 mm under the tongue so the tongue can
+  bend back.
+- **Which end the holder's wires come out of**, and where across that end, was not measured. The
+  7 mm at the bottom of the box is for them to turn into the lane.
 
 ## Printing
 

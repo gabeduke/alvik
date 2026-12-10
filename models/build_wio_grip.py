@@ -53,8 +53,14 @@ SCREWS = [(sx * 40.5, y) for sx in (-1, 1) for y in (-31.0, -51.0)]
 PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
 
 # ---------- the battery box: inside size, set it to your holder plus 1-2 mm ----------
-BAY = (62.0, 50.0, 18.0)        # across, up, deep; fits a common 3 x AA side-by-side holder
-BAY_TOP = -5.0                  # top of the inside, in grip y
+# Measured: a closed 3 x AA holder with a screw lid, 68.9 x 48.5 x 17.9, switch on its back face.
+# It stands with its long side up the grip, lid towards the grip, wires out of its bottom end.
+HOLDER = (48.5, 68.9, 17.9)     # across, up, deep
+LANE = 12.0                     # beside it on the left (seen from the front), for the wire joint
+BAY = (HOLDER[0] + 1.5 + LANE, HOLDER[1] + 7.0, HOLDER[2] + 1.6)   # inside: across, up, deep
+BAY_TOP = 14.0                  # top of the inside, in grip y
+SWITCH = (21.0, -50.0, 18.0)    # window in the box floor over the holder's switch: x, y, size
+GROOVE = (-28.0, -52.0, -46.0, 2.0)  # channel in the grip's back from the wire slot to the lane
 BOX_WALL = 2.0
 NOTCH = (12.0, 8.0)             # gap in the bottom wall at the open edge, so a plug can sit outside
 
@@ -147,7 +153,8 @@ def wio_grip():
     g = add(g, tongue_adds())
     holes = [cyl(x, y, PILOT_D / 2, -1, PILOT_DEPTH) for x, y in SCREWS]
     wire = box(-WIRE[0], WIRE[0], WIRE[1], WIRE[2], -1, BACK_T + 1)
-    return cut(g, holes + [wire])
+    groove = box(GROOVE[0], WIRE[0], GROOVE[1], GROOVE[2], -1, GROOVE[3])
+    return cut(g, holes + [wire, groove])
 
 
 def fit_test():
@@ -174,7 +181,11 @@ def battery_box():
     holes = [cyl(x, y, 1.7, z0 - 1, 1) for x, y in SCREWS]
     heads = [cyl(x, y, 3.25, z0 - 1, -6.0) for x, y in SCREWS]       # 6 mm of block left for the screw
     notch = box(-NOTCH[0] / 2, NOTCH[0] / 2, yb - w - 1, yb + 1, -NOTCH[1], 1)   # leads out the bottom
-    return cut(b, [inside, notch] + holes + heads)
+    sx, sy, ss = SWITCH
+    window = box(sx - ss / 2, sx + ss / 2, sy - ss / 2, sy + ss / 2, z0 - 1, z0 + w + 0.1)
+    x0, x1, _ = TONGUE                  # the rim steps down 1 mm where the tongue bends back over it
+    relief = box(x0 - 1, x1 + 1, yt - 0.1, yt + w + 1, -1.0, 1)
+    return cut(b, [inside, notch, window, relief] + holes + heads)
 
 
 def stand_in_wio():
