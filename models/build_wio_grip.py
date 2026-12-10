@@ -28,7 +28,7 @@ WIO_W, WIO_H = 72.0, 57.0       # outline
 WIO_R = 2.5                     # corner radius (the model; Seeed's "6.50" on the drawing is not it)
 WIO_T = 12.0                    # front face to back face
 FEET = (61.0, 46.0)             # four round feet on the back, Ø5, 0.5 proud (the model) at x, y = +-30.5, +-23
-HEADER = (27.0, 18.5)           # the 40-pin socket: x +-25.6, 11-16 mm below the top edge, 0.6 proud.
+HEADER = (28.0, 18.5)           # the 40-pin socket: x +-25.6, 11-16 mm below the top edge, 0.6 proud.
                                 # Its channel: half width, and how far down from the top edge it reaches
 BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.9 .. 40.7 mm
 SIDE_CUT = (8.0, 53.0)          # left edge: power switch (14-23 mm down) and microSD (about 31-45),

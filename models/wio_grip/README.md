@@ -114,7 +114,7 @@ goes in the same place.
 - **Thickness.** The grip allows 12.4 mm (`WIO_T` + 0.4) from the back plate to where the lips lean
   in at 45 degrees. The four feet and the 40-pin socket run in 1.8 mm channels (`GROOVE_D`; deeper than the model needs,
   because a photo of the real Wio shows the feet standing out more than the model's 0.5 mm); the
-  socket's is 54 mm wide and reaches 18.5 mm down from the top edge (`HEADER`). The power switch's
+  socket's is 56 mm wide (it meets the feet grooves, no fin between) and reaches 18.5 mm down from the top edge (`HEADER`). The power switch's
   knob runs in a groove inside the left wall on the way in (`KNOB`), open to the top so nothing
   bridges over it.
 - **Corners.** The pocket's corners follow the Wio's 2.5 mm (`POCKET_R`, + the 0.3 gap).
