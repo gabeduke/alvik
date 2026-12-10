@@ -118,7 +118,7 @@ def pocket_cuts(top=BODY_TOP + 10):
     # the lips lean in at 45 degrees: they print without support and meet the Wio's rounded edge
     window = slab(core, r, 0, 0, rings=[(PZ1 - 0.01, r), (PZ1 + LIP, r - LIP), (T + 1, r - LIP)])
     ys = [WIO_H / 2 - s for s in SIDE_CUT]
-    side = box(-BODY_X - 1, -PX + 1, ys[1], ys[0], BACK_T, T + 1)
+    side = box(-BODY_X - 1, -PX + LIP + 1, ys[1], ys[0], BACK_T, T + 1)   # lip and all
     ports = box(-PORTS_X, PORTS_X, GROVE_BOT, PY0 + 2, BACK_T, T + 1)
     plug = box(-PLUG[0], PLUG[0], PLUG[1], PY0 + 2, BACK_T, T + 1)
     feet = [box(sx * FEET[0] / 2 - 3.4, sx * FEET[0] / 2 + 3.4, -FEET[1] / 2 - 3.6, top,
