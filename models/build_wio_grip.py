@@ -26,9 +26,10 @@ OUT = os.path.join(HERE, "wio_grip")
 # see the README). Wio axes as below; the Wio's middle at x = y = 0, its back at z = BACK_T.
 WIO_W, WIO_H = 72.0, 57.0       # outline
 WIO_R = 2.5                     # corner radius (the model; Seeed's "6.50" on the drawing is not it)
-WIO_T = 12.0                    # front face to back face
-FEET = (61.0, 46.0)             # four round feet on the back, Ø5, 0.5 proud (the model) at x, y = +-30.5, +-23
-HEADER = (28.0, 18.5)           # the 40-pin socket: x +-25.6, 11-16 mm below the top edge, 0.6 proud.
+WIO_T = 12.2                    # front face to back face. Its back edge is rounded (about R1.5), its
+                                # front edge square in the model
+FEET = (61.0, 46.0)             # four round feet on the back, Ø5, 0.3 proud (the model) at x, y = +-30.5, +-23
+HEADER = (28.0, 18.5)           # the 40-pin socket: x +-25.6, 11-16 mm below the top edge, 0.4 proud.
                                 # Its channel: half width, and how far down from the top edge it reaches
 BUTTONS_X = (-28.1, 6.1)        # the three top buttons, from the left: 7.9 .. 40.7 mm
 SIDE_CUT = (8.0, 53.0)          # left edge: power switch (14-23 mm down) and microSD (about 31-45),
@@ -43,16 +44,18 @@ PORTS_X = 27.0                  # bottom edge: Grove (x +-11.7..23.8), USB-C (+-
 # ---------- the grip ----------
 CLEAR = 0.3                     # gap round the Wio on each side
 BACK_T = 3.4                    # back plate
-GROOVE_D = 1.8                  # channels for the feet and the 40-pin socket (0.5 and 0.6 proud in the
+GROOVE_D = 1.8                  # channels for the feet and the 40-pin socket (0.3 and 0.4 proud in the
                                 # model; a photo of the real one suggests more, so deeper)
 POCKET_R = WIO_R + CLEAR        # pocket corners follow the Wio's
 LIP = 1.6                       # how far the lips reach over the Wio's face (the screen starts 2.9 in)
 LIP_T = 0.8                     # flat top of the lips, above their 45-degree underside
 PX = WIO_W / 2 + CLEAR          # pocket half width
 PY0 = -WIO_H / 2 - CLEAR        # pocket bottom (the Wio's middle is at y = 0 when seated)
-FACE_GAP = 0.0                  # play between the Wio's face and the lips: 0.4 on fit test 2 left
-                                # about 1 mm of play, so the real Wio sits ~0.6 thinner than the model
-PZ1 = BACK_T + WIO_T + FACE_GAP # where the lips start to lean in
+FACE_PLAY = 0.1                 # play between the Wio's face and the lips. The lips lean in at 45 degrees
+                                # from PZ1 and the pocket is CLEAR wider than the Wio, so the face's edge
+                                # meets a lip CLEAR above PZ1 (more if that edge is rounded: + 0.59 x its
+                                # radius). Fit test 2 started the lips 0.2 above the face: ~1 mm of play
+PZ1 = BACK_T + WIO_T - CLEAR + FACE_PLAY   # where the lips start to lean in
 T = PZ1 + LIP + LIP_T                 # whole grip thickness
 BODY_X, BODY_TOP, BODY_BOT, BODY_R = 43.0, 30.0, -60.0, 4.0   # small R keeps the top posts thick
 HANDLE = ((40.0, -38.0), (50.0, -66.0), 14.0)   # each handle: a rounded bar between two points
@@ -64,21 +67,30 @@ TONGUE = (10.0, 24.0, -2.0)     # springy catch behind the top edge: x0, x1, roo
                                 # 40-pin socket rides over the catch on the way in, ~1.6 mm)
 TONGUE_T = BACK_T - GROOVE_D     # 1.6: the socket channel runs over it
 CATCH = 1.0                     # how high the catch stands above the back plate
-SCREWS = [(sx * 40.5, y) for sx in (-1, 1) for y in (-31.0, -51.0)]
-PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
 
-# ---------- the battery box: inside size, set it to your holder plus 1-2 mm ----------
+# ---------- the battery box: slides on along two V rails and is held by four pairs of magnets ----------
 # Measured: a closed 3 x AA holder with a screw lid, 68.9 x 48.5 x 17.9, switch on its back face.
 # It stands with its long side up the grip, lid towards the grip, wires out of its bottom end.
 HOLDER = (48.5, 68.9, 17.9)     # across, up, deep
-LANE = 12.0                     # beside it on the left (seen from the front), for the wire joint
-BAY = (HOLDER[0] + 1.5 + LANE, HOLDER[1] + 7.0, HOLDER[2] + 1.6)   # inside: across, up, deep
-BAY_TOP = 14.0                  # top of the inside, in grip y
-SWITCH = (21.0, -50.0, 18.0)    # window in the box floor over the holder's switch: x, y, size
-GROOVE = (-28.0, -52.0, -46.0, 2.0)  # channel in the grip's back from the wire slot to the lane
-BOX_WALL = 2.0
-NOTCH = (12.0, 8.0)             # gap in the bottom wall at the open edge, so a plug can sit outside
-
+HOLDER_Y0 = -42.8               # its bottom (wire) end: above the wire slot, so the wires have room below
+BOX_TOP = HOLDER_Y0 + HOLDER[1] + 1.7 + 2.0   # outside, in grip y (the box is as wide as the grip)
+BOX_R, BOX_ROUND = 6.0, 3.0     # corners seen from behind, and the rounded edge round its floor (its
+                                # lower half is a 45-degree chamfer: a round edge on the bed would sag)
+BOX_WALL, BOX_FLOOR = 2.0, 2.0
+BOX_DEEP = HOLDER[2] + 2.3      # inside: the holder's lid stays 2.3 below the rim, out of the tongue's way
+                                # (and the rim lands on a 0.2 mm layer: 22.2 with the floor)
+SWITCH = (HOLDER[0] / 2 - 10.0, HOLDER_Y0 + 5.0, 18.0)   # window in the box floor over the holder's
+                                # switch (about 5 mm from its wire end, 10 mm in from one long edge): x, y, size
+MAGNET = (6.0, 2.0)             # disc magnets, diameter x thickness
+MAG_D, MAG_DEEP = 6.3, 2.2      # their pockets
+MAG_SKIN = 0.4                  # plastic over each magnet: they are sealed in during the print (a pause),
+                                # so a child can never get one out. Both parts' pockets close on a 0.2 layer
+MAGNETS = [(sx * 37.5, 22.0) for sx in (-1, 1)] + [(sx * 34.0, -52.0) for sx in (-1, 1)]
+RAIL_X = 39.0                   # the V rails (on the box rim) and V grooves (in the grip's back)
+RAIL = (-40.0, 11.0)            # where the box's rails run, in grip y, with the box in place
+SLIDE = 6.0                     # the box goes on this far up, then slides down onto its magnets
+RAIL_H, GROOVE_H = 1.2, 1.6     # rail height / groove depth; both 45-degree V's, so nothing bridges
+                                # (0.3 mm play across, 0.2 square to the faces)
 
 def rounded(core, r, n=96):
     """Outline of a convex polygon (its corners 'core') grown by r: a rounded shape, CCW."""
@@ -117,6 +129,35 @@ def prism_x(pts, x0, x1):
         j = (i + 1) % len(pts)
         bm.faces.new((a[i], a[j], b[j], b[i]))
     return obj_from(bm)
+
+
+def prism_y(pts, y0, y1):
+    """An (x, z) outline pulled out along y."""
+    bm = bmesh.new()
+    a = [bm.verts.new((x, y0, z)) for x, z in pts]
+    b = [bm.verts.new((x, y1, z)) for x, z in pts]
+    bm.faces.new(b)
+    bm.faces.new(list(reversed(a)))
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((a[i], b[i], b[j], a[j]))
+    obj = obj_from(bm)
+    bm2 = bmesh.new()
+    bm2.from_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(bm2, faces=bm2.faces)
+    bm2.to_mesh(obj.data)
+    bm2.free()
+    return obj
+
+
+def box_mount_cuts():
+    """In the grip's back: the two V grooves the box's rails slide in, and the magnet pockets, closed
+    on both sides (the magnets go in at a pause; the layers above bridge over them)."""
+    h = GROOVE_H
+    grooves = [prism_y([(c - h - 1, -1), (c + h + 1, -1), (c + h, 0), (c, h), (c - h, 0)],
+                       RAIL[0], RAIL[1] + SLIDE) for c in (-RAIL_X, RAIL_X)]
+    mags = [cyl(x, y, MAG_D / 2, MAG_SKIN, MAG_SKIN + MAG_DEEP, 48) for x, y in MAGNETS]
+    return grooves + mags
 
 
 def pocket_cuts(top=BODY_TOP + 10):
@@ -171,10 +212,8 @@ def outline():
 def wio_grip():
     g = cut(outline(), pocket_cuts() + tongue_cuts())
     g = add(g, tongue_adds())
-    holes = [cyl(x, y, PILOT_D / 2, -1, PILOT_DEPTH) for x, y in SCREWS]
     wire = box(-WIRE[0], WIRE[0], WIRE[1], WIRE[2], -1, BACK_T + 1)
-    groove = box(GROOVE[0], WIRE[0], GROOVE[1], GROOVE[2], -1, GROOVE[3])
-    return cut(g, holes + [wire, groove])
+    return cut(g, box_mount_cuts() + [wire])
 
 
 def fit_test():
@@ -188,26 +227,53 @@ def fit_test():
 
 
 def battery_box():
-    """Open towards the grip; floor at z = -(depth + floor). Four screw blocks line up with SCREWS."""
-    bx, by, bz = BAY
-    w = BOX_WALL
-    z0 = -(bz + w)
-    yt, yb = BAY_TOP, BAY_TOP - by
-    shell = slab([(-bx / 2, yb), (bx / 2, yb), (bx / 2, yt), (-bx / 2, yt)], w, z0, 0, c=0, n=64)
-    # a block from the side wall out past each screw
-    blocks = [box(x / abs(x) * (bx / 2), x + x / abs(x) * 4.5, y - 5, y + 5, z0, 0) for x, y in SCREWS]
-    b = add(shell, blocks)
-    inside = box(-bx / 2, bx / 2, yb, yt, z0 + w, 1)
-    holes = [cyl(x, y, 1.7, -6.0 + 0.2, 1) for x, y in SCREWS]   # one 0.2 mm layer left over each
-                                    # counterbore, so it prints flat: the screw pokes through it
-    heads = [cyl(x, y, 3.25, z0 - 1, -6.0) for x, y in SCREWS]       # 6 mm of block left for the screw
-    notch = box(-NOTCH[0] / 2, NOTCH[0] / 2, yb - w - 1, yb + 1, -NOTCH[1], 1)   # leads out the bottom
+    """Open towards the grip, rim at z = 0, floor at z = -(BOX_DEEP + BOX_FLOOR). As wide as the grip;
+    rounded corners and a rounded floor edge; V rails on the rim and magnet pockets in four posts."""
+    w, z0 = BOX_WALL, -(BOX_DEEP + BOX_FLOOR)
+    x1, yb, yt = BODY_X, BODY_BOT, BOX_TOP
+    R, F = BOX_R, BOX_ROUND
+    core = [(-x1 + R, yb + R), (x1 - R, yb + R), (x1 - R, yt - R), (-x1 + R, yt - R)]
+    c = F * (1 - cos(pi / 4))
+    rings = [(z0, R - 2 * c)] + [(z0 + F * (1 - cos(a)), R - F + F * sin(a)) for a in [k * pi / 16 for k in range(4, 9)]]
+    shell = slab(core, R, 0, 0, rings=rings + [(-0.5, R), (0, R - 0.5)], n=96)
+    ri = R - w                                   # inside, with a 45-degree fillet at the floor
+    inside = slab(core, ri, 0, 0, rings=[(z0 + w, ri - 1.5), (z0 + w + 1.5, ri), (1, ri)], n=96)
+    b = cut(shell, [inside])
+    # a ledge inside each side wall carries the rail; its underside leans in at 45 degrees
+    xi = x1 - w
+    d = xi + 0.2 - (RAIL_X - 2.0)
+    ledges = [prism_y([(s * (RAIL_X - 2.0), 0), (s * (xi + 0.2), 0), (s * (xi + 0.2), -d)],
+                      yb + w + 2, yt - w - 2) for s in (-1, 1)]
+    h = RAIL_H
+    rails = [prism_y([(c - h - 0.1, 0), (c + h + 0.1, 0), (c + 0.1, h), (c - 0.1, h)], RAIL[0], RAIL[1])
+             for c in (-RAIL_X, RAIL_X)]
+    # posts for the magnets, from the floor up to the rim, joined to the walls
+    posts = []
+    for x, y in MAGNETS:
+        s = 1 if x > 0 else -1
+        y0, y1 = (y - 4.4, yt - w + 0.5) if y > 0 else (yb + w - 0.5, y + 4.4)
+        posts.append(box(min(x - s * 4.4, s * (xi + 0.5)), max(x - s * 4.4, s * (xi + 0.5)), y0, y1, z0 + 1, 0))
+    # a low frame that keeps the holder in place; gaps at its bottom end for the wires and the window
+    hx, hy0, hy1 = HOLDER[0] / 2 + 0.5, HOLDER_Y0 - 0.5, yt - w
+    fz0, fz1 = z0 + 1, z0 + w + 8.0
+    frame = [box(-hx - 1.6, -hx, hy0 - 1.6, hy1, fz0, fz1), box(hx, hx + 1.6, hy0 - 1.6, hy1, fz0, fz1),
+             box(-hx - 1.6, -hx + 10, hy0 - 1.6, hy0, fz0, fz1)]
     sx, sy, ss = SWITCH
+    if sx + ss / 2 + 0.6 < hx - 2:
+        frame.append(box(sx + ss / 2 + 0.6, hx + 1.6, hy0 - 1.6, hy0, fz0, fz1))
+    # posts and ledges join the walls but stop at the walls' middle, so nothing pokes out at a corner
+    def outside():
+        half = slab(core, R - w / 2, 0, 0, c=0, n=96, rings=[(z0 - 1, R - w / 2), (1, R - w / 2)])
+        return cut(box(-200, 200, -200, 200, z0 - 0.5, 0.5), [half])
+    posts = [cut(p, [outside()]) for p in posts]
+    ledges = [cut(l, [outside()]) for l in ledges]
+    b = add(b, ledges + rails + posts + frame)
+    r = MAG_D / 2
+    pockets = [cyl(x, y, r, -MAG_SKIN - MAG_DEEP, -MAG_SKIN, 48) for x, y in MAGNETS]   # sealed, as in the grip
     window = box(sx - ss / 2, sx + ss / 2, sy - ss / 2, sy + ss / 2, z0 - 1, z0 + w + 0.1)
-    x0, x1, _ = TONGUE                  # the rim steps down where the tongue bends back over it
-    relief = box(x0 - 1, x1 + 1, yt - 0.1, yt + w + 1, -1.6, 1)
-    return cut(b, [inside, notch, window, relief] + holes + heads)
-
+    x0, x1t, _ = TONGUE                  # the rim steps down where the tongue bends back over it
+    relief = box(x0 - 1, x1t + 1, yt - w - 0.1, yt + 1, -2.2, 1)
+    return cut(b, pockets + [window, relief])
 
 def stand_in_wio():
     """A plain block the size of the Wio, for the pictures only."""

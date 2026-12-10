@@ -12,23 +12,25 @@ the side opening did; the flat lips strung where they overhang at the top corner
 
 **Fit test 2** (sizes from the STEP model, below; 2026-12-10): the Wio slid all the way in, the
 socket, feet, switch and corners cleared, and the catch held. About 1 mm of play between the Wio's
-face and the lips, so the lips came 0.4 mm closer (`FACE_GAP`). The grip and box are not printed
-yet.
+face and the lips. Not because the Wio is thinner: the lips lean in at 45 degrees and the pocket is
+0.3 mm wider than the Wio each side, so its face's edge only meets a lip 0.3 mm above where the lip
+starts (and a little more for a rounded edge). The lips now start 0.4 mm lower, leaving about
+0.1 mm (`FACE_PLAY`).
 
 **Where the Wio's numbers come from.** First from Seeed's drawings, then (after that fit test) from
 a community STEP model of the Wio Terminal (made in 2020, not by Seeed, not kept in this repo). Its
 outline (72 x 57), feet (Ø5 at 61 x 46) and button positions agree with Seeed's drawings, and its
 40-pin socket and feet stand out about the same amount from the back, as on the real one. It gave:
-corners 2.5 mm round (not 6.5 as read off the drawing), front to back 12.0 mm, feet 0.5 mm proud,
-socket x ±25.6 and 11-16 mm below the top edge, 0.6 mm proud, power switch knob 14-23 mm below the
+corners 2.5 mm round (not 6.5 as read off the drawing), front to back 12.2 mm (back edge rounded about 1.5 mm, front edge square), feet 0.3 mm proud,
+socket x ±25.6 and 11-16 mm below the top edge, 0.4 mm proud, power switch knob 14-23 mm below the
 top edge and 0.6 mm proud. Put into the grip in Blender at points along the way in, the model
-touches nothing but the catch (and specks of its back 0.15 mm proud, inside the 0.4 mm spare).
+touches nothing but the catch.
 
 | File | What it is for | Size | Prints |
 |---|---|---|---|
 | `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 17.8 | back down |
 | `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 17.8 | back down |
-| `battery_box.stl` | Screws onto the grip's back and holds a closed 3 x AA holder, with a window for its switch | 90 x 80 x 21.5 | floor down |
+| `battery_box.stl` | Slides onto the grip's back on two V rails and holds by magnets; takes a closed 3 x AA holder, with a window for its switch | 86 x 90 x 23.4 | floor down |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
 
@@ -48,12 +50,13 @@ They are built by `../build_wio_grip.py`, not edited by hand:
    backwards with a thumb and slide the Wio up. The chamber is 24 mm deep: measure the plug's boot
    when the cable comes. If it is longer, change `PLUG`.
 3. **The battery box.** It is made for a closed 3 x AA holder with a screw lid and a switch on its
-   back (measured: 68.9 x 48.5 x 17.9 mm). Lay the pigtail's wires in the channel on the grip's back,
-   from the slot across to the left (seen from the front). Put the holder in the box with its lid
-   towards the grip and its wires at the bottom; its switch shows through the window in the box
-   floor. The joint between the two leads goes in the lane beside the holder. Fix the box on with
-   four M3 x 12 screws from behind. They cut their own thread in 2.6 mm holes in the grip. The
-   batteries are behind two sets of screws on purpose: this is a children's toy.
+   back (measured: 68.9 x 48.5 x 17.9 mm). Put the holder in the box with its lid towards the grip
+   and its wires at the bottom; its switch shows through the window in the box floor. The space below
+   the holder is for the wires: the pigtail comes through the slot into it, and the joint lies there.
+   Set the box on the grip's back about 6 mm higher than where it ends up, so its two rails drop
+   into the V grooves, and slide it down until it stops: the magnets pull it in. To take it off, push
+   it up 6 mm and lift. The box comes off by hand, so the batteries stay behind the holder's own
+   screw lid: keep that screw in (this is a children's toy).
 
 ![The box pulled off the back](grip_exploded.jpg)
 
@@ -115,9 +118,9 @@ goes in the same place.
 
 ## What is unproven
 
-- **Thickness.** The grip allows 12.0 mm (`WIO_T` + `FACE_GAP`) from the back plate to where the lips lean
-  in at 45 degrees. The four feet and the 40-pin socket run in 1.8 mm channels (`GROOVE_D`; deeper than the model needs,
-  because a photo of the real Wio shows the feet standing out more than the model's 0.5 mm); the
+- **Thickness.** The lips start leaning in 12.0 mm above the back plate, for a 12.2 mm Wio
+  (`WIO_T`, `FACE_PLAY`; see fit test 2 above). The four feet and the 40-pin socket run in 1.8 mm channels (`GROOVE_D`; deeper than the model needs,
+  because a photo of the real Wio shows the feet standing out more than the model's 0.3 mm); the
   socket's is 56 mm wide (it meets the feet grooves, no fin between) and reaches 18.5 mm down from the top edge (`HEADER`). The power switch's
   knob runs in a groove inside the left wall on the way in (`KNOB`), open to the top so nothing
   bridges over it.
@@ -136,21 +139,32 @@ goes in the same place.
   holding the Wio by screws instead of the catch, and for other mounts made from this pocket.
 - **The plug chamber** (20 mm wide, 24 mm down) is sized for a straight plug with a short boot. A
   longer boot needs a bigger `PLUG`.
-- **The battery box** is made from the holder's size (`HOLDER`, measured with calipers), plus a
-  12 mm lane for the joint (`LANE`) and 7 mm below it for the wires. Where the switch sits on the
-  holder's back (`SWITCH`: about 6 mm from the wire end, 10 mm in from one long edge) is read off a
-  photo, so the window is 18 mm square. If it misses, change `SWITCH`. The box reaches 4 mm below the
-  grip's middle and 13 mm up the back. Its rim steps down 1 mm under the tongue so the tongue can
-  bend back.
-- **Which end the holder's wires come out of**, and where across that end, was not measured. The
-  7 mm at the bottom of the box is for them to turn into the lane.
+- **The battery box** is made from the holder's size (`HOLDER`, measured with calipers). It is as
+  wide as the grip, with a low frame that keeps the holder in place, and 15 mm below the holder for
+  the wires and the joint (the wire slot opens there). Where the switch sits on the holder's back
+  (`SWITCH`: about 5 mm from the wire end, 10 mm in from one long edge) is read off a photo, so the
+  window is 18 mm square. If it misses, change `SWITCH`. The rim steps down 2.2 mm under the tongue so
+  the tongue can bend back, and the holder's lid stays 2.3 mm below the rim for the same reason.
+- **How it holds.** Two V rails on the box (`RAIL_X`, `RAIL`) slide in V grooves in the grip's back
+  (`GROOVE_H` deep, 0.3 mm play across); the grooves are 6 mm longer than the rails (`SLIDE`), and the
+  bottom ends are the stop. Four pairs of 6 x 2 mm disc magnets (`MAGNETS`) pull the box in and keep
+  it from sliding up. In Blender the box clears the grip at its place and all along the 6 mm slide,
+  and a 68.9 x 48.5 x 17.9 block in the box touches nothing. How hard the magnets hold through
+  0.4 mm of plastic on each side is not known until it is printed: if too weak, make `MAG_SKIN`
+  smaller (0.2 is one layer).
+- **Which end the holder's wires come out of**, and where across that end, was not measured.
 
 ## Printing
 
 - PLA or PETG, 0.2 mm layers, 3 walls, 20% infill. No supports: the lips are 1.6 mm ledges.
 - The grip is 128 mm wide: it fits a 180 mm bed.
-- The screw holes in the box are counterbored from the floor side, so the heads sit flush. Each
-  counterbore is capped by one 0.2 mm layer so it prints as a flat bridge: push the screw through it.
+- **The magnets are sealed inside the print, so a child can never get one out** (swallowed magnets
+  can pull together through the gut). Both parts need a pause: in Bambu Studio's preview, find the
+  first layer that closes over the four round pockets, right-click the layer slider there and add a
+  pause. That is the layer ending at 2.8 mm on the grip and 22.0 mm on the box. At the pause, drop a
+  magnet in each pocket and resume; the next layers bridge over them.
+- **Which way round the magnets go:** stack all eight into one column, mark the top face of each
+  with a pen, and put every one in dot up, in both parts. Then each pair pulls together.
 
 ![The back, with the box on](grip_back.jpg)
 
