@@ -124,7 +124,9 @@ def pocket_cuts(top=BODY_TOP + 10):
     feet = [box(sx * FEET[0] / 2 - 3.4, sx * FEET[0] / 2 + 3.4, -FEET[1] / 2 - 3.6, top,
                 BACK_T - GROOVE_D, BACK_T + 0.1) for sx in (-1, 1)]
     header = box(-HEADER[0], HEADER[0], WIO_H / 2 - HEADER[1], top, BACK_T - GROOVE_D, BACK_T + 0.1)
-    return [pocket, window, side, ports, plug, header] + feet
+    # no lips above the Wio's top edge: there they would only overhang the rounded-off corners
+    above = box(-PX, PX, WIO_H / 2 + CLEAR, top, PZ1 - 0.01, T + 1)
+    return [pocket, window, side, ports, plug, header, above] + feet
 
 
 def tongue_cuts():
