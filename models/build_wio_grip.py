@@ -38,8 +38,9 @@ PORTS_X = 27.0                  # bottom edge: Grove (x +-11.7..23.8), USB-C (+-
 
 # ---------- the grip ----------
 CLEAR = 0.3                     # gap round the Wio on each side
-BACK_T = 3.0                    # back plate
-GROOVE_D = 1.2                  # channels for the feet and the 40-pin socket (0.5 and 0.6 proud)
+BACK_T = 3.4                    # back plate
+GROOVE_D = 1.8                  # channels for the feet and the 40-pin socket (0.5 and 0.6 proud in the
+                                # model; a photo of the real one suggests more, so deeper)
 POCKET_R = WIO_R + CLEAR        # pocket corners follow the Wio's
 LIP = 1.6                       # how far the lips reach over the Wio's face (the screen starts 2.9 in)
 LIP_T = 0.8                     # flat top of the lips, above their 45-degree underside
@@ -47,7 +48,7 @@ PX = WIO_W / 2 + CLEAR          # pocket half width
 PY0 = -WIO_H / 2 - CLEAR        # pocket bottom (the Wio's middle is at y = 0 when seated)
 PZ1 = BACK_T + WIO_T + 0.4      # where the lips start to lean in
 T = PZ1 + LIP + LIP_T                 # whole grip thickness
-BODY_X, BODY_TOP, BODY_BOT, BODY_R = 43.0, 30.0, -60.0, 8.0
+BODY_X, BODY_TOP, BODY_BOT, BODY_R = 43.0, 30.0, -60.0, 4.0   # small R keeps the top posts thick
 HANDLE = ((40.0, -38.0), (50.0, -66.0), 14.0)   # each handle: a rounded bar between two points
 CHAMFER = 1.5
 PLUG = (10.0, -53.0)            # chamber for the USB-C plug: half width, bottom
@@ -55,7 +56,7 @@ GROVE_BOT = -40.0               # the Grove chamber either side goes down to her
 WIRE = (4.0, -53.0, -44.0)      # slot through the back for the battery wires: half width, y0, y1
 TONGUE = (10.0, 24.0, -2.0)     # springy catch behind the top edge: x0, x1, root y (long: the
                                 # 40-pin socket rides over the catch on the way in, ~1.6 mm)
-TONGUE_T = BACK_T - GROOVE_D     # 1.8: the socket channel runs over it
+TONGUE_T = BACK_T - GROOVE_D     # 1.6: the socket channel runs over it
 CATCH = 1.0                     # how high the catch stands above the back plate
 SCREWS = [(sx * 40.5, y) for sx in (-1, 1) for y in (-31.0, -51.0)]
 PILOT_D, PILOT_DEPTH = 2.6, 10.0  # M3 self-tapping into the print
@@ -128,7 +129,7 @@ def pocket_cuts(top=BODY_TOP + 10):
     header = box(-HEADER[0], HEADER[0], WIO_H / 2 - HEADER[1], top, BACK_T - GROOVE_D, BACK_T + 0.1)
     # no lips above the Wio's top edge: there they would only overhang the rounded-off corners
     above = box(-PX, PX, WIO_H / 2 + CLEAR, top, PZ1 - 0.01, T + 1)
-    knob = box(-PX - KNOB[2] - 0.6, -PX + 0.1, ys[1], top, BACK_T + KNOB[0] - 0.5, BACK_T + KNOB[1] + 0.5)
+    knob = box(-PX - KNOB[2] - 0.6, -PX + LIP + 1, ys[0] - 1, top, BACK_T + KNOB[0] - 0.5, T + 1)   # open to the top: no roof to bridge
     return [pocket, window, side, ports, plug, header, above, knob] + feet
 
 

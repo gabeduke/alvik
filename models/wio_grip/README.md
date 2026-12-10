@@ -22,8 +22,8 @@ touches nothing but the catch (and specks of its back 0.15 mm proud, inside the 
 
 | File | What it is for | Size | Prints |
 |---|---|---|---|
-| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 17.8 | back down |
-| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 17.8 | back down |
+| `fit_test.stl` | Just the pocket, the lips and the catch, with an open back: a fifth of the plastic | 86 x 66 x 18.2 | back down |
+| `wio_grip.stl` | The grip: the Wio slides in from the top, handles either side, room for the USB-C plug below | 128 x 114 x 18.2 | back down |
 | `battery_box.stl` | Screws onto the grip's back and holds a closed 3 x AA holder, with a window for its switch | 90 x 80 x 21.5 | floor down |
 
 They are built by `../build_wio_grip.py`, not edited by hand:
@@ -112,13 +112,15 @@ goes in the same place.
 ## What is unproven
 
 - **Thickness.** The grip allows 12.4 mm (`WIO_T` + 0.4) from the back plate to where the lips lean
-  in at 45 degrees. The four feet and the 40-pin socket run in 1.2 mm channels (`GROOVE_D`); the
+  in at 45 degrees. The four feet and the 40-pin socket run in 1.8 mm channels (`GROOVE_D`; deeper than the model needs,
+  because a photo of the real Wio shows the feet standing out more than the model's 0.5 mm); the
   socket's is 54 mm wide and reaches 18.5 mm down from the top edge (`HEADER`). The power switch's
-  knob runs in a groove inside the left wall on the way in (`KNOB`).
+  knob runs in a groove inside the left wall on the way in (`KNOB`), open to the top so nothing
+  bridges over it.
 - **Corners.** The pocket's corners follow the Wio's 2.5 mm (`POCKET_R`, + the 0.3 gap).
 - **All of it is from the model**, not from calipers on a real Wio. The next fit test says whether
   the model is right.
-- **The catch**: a 1.8 mm tongue, 32 mm long, lying on the bed; the catch stands 1.0 mm above the
+- **The catch**: a 1.6 mm tongue, 32 mm long, lying on the bed; the catch stands 1.0 mm above the
   pocket floor. On the way in the 40-pin socket rides over the catch too, so the tongue bends back
   about 1.6 mm. Too stiff, or too weak to hold the Wio: change
   `TONGUE` (its root) or `CATCH`. The Wio also has brass threaded inserts in its back; two screws
